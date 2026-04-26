@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="UMF3/UMF3.vcxproj" Id="181071c9-05da-4c41-bc85-1bed86b091b9" />
+</Solution>
