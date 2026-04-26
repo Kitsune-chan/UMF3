@@ -25,7 +25,9 @@ public:
 // ЛОС для несимметричной матрицы (алгоритм из методички)
 int LOS_solve(const CSRMatrix& A, const std::vector<double>& F,
     std::vector<double>& x, double tol, int max_iter,
-    const DiagPreconditioner& precond) {
+    const DiagPreconditioner& precond,
+    bool verbose = true,
+    double* final_relative_residual = nullptr) {
     int n = A.n;
     x.assign(n, 0.0);
     std::vector<double> r(n), z(n), p(n), Ap(n), r_new(n), z_new(n), p_new(n), Ar(n);
@@ -80,7 +82,10 @@ int LOS_solve(const CSRMatrix& A, const std::vector<double>& F,
         r.swap(r_new);
         p.swap(p_new);
     }
-    std::cout << "LOS: " << iter << " iterations, final residual = " << norm_r / normF << std::endl;
+    if (final_relative_residual)
+        *final_relative_residual = norm_r / normF;
+    if (verbose)
+        std::cout << "LOS: " << iter << " iterations, final residual = " << norm_r / normF << std::endl;
     return iter;
 }
 
